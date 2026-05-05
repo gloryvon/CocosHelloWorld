@@ -44,8 +44,15 @@ bool HelloWorld::init()
 	pCloseItem->setPosition(ccp(origin.x + visibleSize.width - pCloseItem->getContentSize().width/2 ,
                                 origin.y + pCloseItem->getContentSize().height/2));
 
-    // create menu, it's an autorelease object
-    CCMenu* pMenu = CCMenu::create(pCloseItem, NULL);
+    CCMenuItemLabel *pStartItem = CCMenuItemLabel::create(
+                                        CCLabelTTF::create("Start", "Arial", 30),
+                                        this,
+                                        menu_selector(HelloWorld::menuStartCallback));
+    
+    pStartItem->setPosition(ccp(origin.x + visibleSize.width/2,
+                                origin.y + visibleSize.height/2));
+
+    CCMenu* pMenu = CCMenu::create(pCloseItem, pStartItem, NULL);
     pMenu->setPosition(CCPointZero);
     this->addChild(pMenu, 1);
 
@@ -87,4 +94,9 @@ void HelloWorld::menuCloseCallback(CCObject* pSender)
     exit(0);
 #endif
 #endif
+}
+
+void HelloWorld::menuStartCallback(CCObject* pSender)
+{
+    CCLog("Start button clicked!");
 }
